@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11131b" />
+    <title>Disclaimer — Daydream</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/themes.css" />
+    <style>
+      .doc {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+        line-height: 1.7;
+        font-size: 14px;
+      }
+      .doc h1 {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400;
+        font-size: 38px;
+        margin: 18px 0 6px;
+      }
+      .doc h2 {
+        font-size: 16px;
+        margin: 32px 0 6px;
+      }
+      .doc p,
+      .doc li {
+        color: var(--muted, #aaa6b1);
+      }
+      .doc strong {
+        color: var(--text);
+      }
+      .doc code {
+        background: var(--panel-2);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+      .doc a {
+        color: var(--accent);
+      }
+      .doc .back {
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .doc [lang]:not([lang=""]) {
+        display: none;
+      }
+      html[lang="en"] .doc [lang="en"],
+      html[lang="nl"] .doc [lang="nl"] {
+        display: block;
+      }
+    </style>
+    <script>
+      try {
+        const saved = localStorage.getItem("daydream-lang");
+        const code =
+          saved || (navigator.language || "en").slice(0, 2).toLowerCase();
+        document.documentElement.lang = code === "nl" ? "nl" : "en";
+      } catch {
+        /* storage blocked: keep English */
+      }
+    </script>
+  </head>
+  <body>
+    <main class="doc">
+      <div lang="en">
+        <a class="back" href="/">← Back to Daydream</a>
+        <h1>Disclaimer</h1>
+        <p>
+          Short version: we don't keep your data, you decide which AI you
+          connect, and what you connect is your responsibility.
+        </p>
+
+        <h2>Your data</h2>
+        <p>
+          <strong
+            >We don't store your data anywhere and we don't log it.</strong
+          >
+          There is no database and no user account. Daydream is a free, open
+          source website made with AI.
+        </p>
+
+        <h2>What is saved in your browser</h2>
+        <p>
+          Daydream does not use cookies. It only uses your browser's
+          <strong>local storage</strong>, a small private storage area that
+          stays on your own device and is never sent to us. It holds:
+        </p>
+        <ul>
+          <li>
+            your workspaces, windows and generated apps
+            (<code>daydream-desktop-v1</code>)
+          </li>
+          <li>your news alert settings (<code>daydream-news</code>)</li>
+          <li>
+            your language (<code>daydream-lang</code>) and whether you have seen
+            the setup (<code>daydream-setup-seen</code>)
+          </li>
+        </ul>
+        <p>
+          <strong>When is it deleted?</strong> Local storage has no expiry date,
+          so it stays until you remove it. It is deleted when you clear the site
+          data or browsing data of your browser, when you delete workspaces or
+          use "Clear desktop" inside Daydream, or automatically when you close a
+          private/incognito window.
+        </p>
+
+        <h2>Connecting an AI is voluntary</h2>
+        <p>
+          To generate things, you choose an AI service (for example Google
+          Gemini or OpenAI) and, for images, an image service (for example
+          Pollinations.ai or Cloudflare Workers AI) through an API connection.
+          Using this is <strong>entirely voluntary</strong>. By setting up a
+          connection you give permission to create that link and to send your
+          requests to that service.
+        </p>
+        <p>
+          <strong
+            >We are not liable for data that is stored, processed or retained by
+            the AI service you choose.</strong
+          >
+          Those services have their own terms and privacy policies, which apply
+          to everything you send them. Do not enter anything you would not want
+          to share with them. Your API key is saved only in this browser's local
+          storage (key <code>daydream-ai</code>). It is sent with your requests
+          through this site's server to the AI service you chose, and the server
+          does not store or log it. You can erase it at any time with "Forget my
+          keys" in the setup.
+        </p>
+        <p>
+          Built-in features such as news and weather contact public sources (for
+          example NOS, Google News and Open-Meteo) to fetch the information you
+          ask for.
+        </p>
+
+        <h2>No guarantees</h2>
+        <p>
+          Daydream is provided "as is", without warranty. AI output can be
+          wrong, strange or unexpected, so check anything that matters.
+          Generated apps run inside a sandbox, but you use them at your own
+          risk. We are not liable for damage resulting from the use of this
+          website or its generated content.
+        </p>
+      </div>
+
+      <div lang="nl">
+        <a class="back" href="/">← Terug naar Daydream</a>
+        <h1>Disclaimer</h1>
+        <p>
+          Kort gezegd: wij bewaren je gegevens niet, jij bepaalt welke AI je
+          koppelt, en wat je koppelt is je eigen verantwoordelijkheid.
+        </p>
+
+        <h2>Jouw gegevens</h2>
+        <p>
+          <strong>Wij slaan je gegevens nergens op en loggen ze niet.</strong>
+          Er is geen database en geen account. Daydream is een gratis en open
+          source website gemaakt met AI.
+        </p>
+
+        <h2>Wat wordt in je browser opgeslagen</h2>
+        <p>
+          Daydream gebruikt geen cookies. Alleen de
+          <strong>lokale opslag (local storage)</strong> van je browser wordt
+          gebruikt: een kleine, besloten opslagruimte die op je eigen apparaat
+          blijft en nooit naar ons wordt verstuurd. Hierin staan:
+        </p>
+        <ul>
+          <li>
+            je werkruimtes, vensters en gegenereerde apps
+            (<code>daydream-desktop-v1</code>)
+          </li>
+          <li>
+            je instellingen voor nieuwsmeldingen (<code>daydream-news</code>)
+          </li>
+          <li>
+            je taal (<code>daydream-lang</code>) en of je de setup al hebt
+            gezien (<code>daydream-setup-seen</code>)
+          </li>
+        </ul>
+        <p>
+          <strong>Wanneer wordt het gewist?</strong> Lokale opslag heeft geen
+          vervaldatum en blijft dus staan tot je het verwijdert. Het wordt
+          gewist wanneer je de websitegegevens of browsegegevens van je browser
+          wist, wanneer je werkruimtes verwijdert of "Bureaublad leegmaken"
+          gebruikt in Daydream, of automatisch wanneer je een privévenster
+          (incognito) sluit.
+        </p>
+
+        <h2>Een AI koppelen is vrijwillig</h2>
+        <p>
+          Om iets te laten genereren kies je via een API-verbinding een
+          AI-dienst (bijvoorbeeld Google Gemini of OpenAI) en, voor
+          afbeeldingen, een afbeeldingsdienst (bijvoorbeeld Pollinations.ai of
+          Cloudflare Workers AI). Het gebruik hiervan is
+          <strong>volledig vrijwillig</strong>. Door een koppeling in te stellen
+          geef je toestemming om die koppeling te maken en je verzoeken naar die
+          dienst te sturen.
+        </p>
+        <p>
+          <strong
+            >Wij zijn niet aansprakelijk voor gegevens die worden opgeslagen,
+            verwerkt of bijgehouden door de AI-dienst van jouw keuze.</strong
+          >
+          Die diensten hebben eigen voorwaarden en privacybeleid, die gelden
+          voor alles wat je ze stuurt. Voer niets in wat je niet met hen wilt
+          delen. Je API-sleutel wordt alleen opgeslagen in de lokale opslag van
+          deze browser (sleutel <code>daydream-ai</code>). Hij wordt met je
+          verzoeken via de server van deze site doorgestuurd naar de AI-dienst
+          die je koos; de server slaat hem niet op en logt hem niet. Je kunt hem
+          altijd wissen met "Vergeet mijn sleutels" in de instellingen.
+        </p>
+        <p>
+          Ingebouwde functies zoals nieuws en weer raadplegen openbare bronnen
+          (bijvoorbeeld NOS, Google Nieuws en Open-Meteo) om de gevraagde
+          informatie op te halen.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

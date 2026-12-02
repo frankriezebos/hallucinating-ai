@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11131b" />
+    <meta
+      name="description"
+      content="A website that becomes whatever you type. Expectations: moderate."
+    />
+    <title>Daydream — your space, your way</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/themes.css" />
+    <script src="/i18n.js" defer></script>
+    <script src="/builder.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path
+          d="M12 2.5c.7 5.2 2.3 6.8 7.5 7.5-5.2.7-6.8 2.3-7.5 7.5C11.3 12.3 9.7 10.7 4.5 10 9.7 9.3 11.3 7.7 12 2.5ZM19 16v4m-2-2h4M5 17v3m-1.5-1.5h3"
+        />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+        <circle cx="9" cy="10" r="1.6" />
+        <path d="m4 18 5-5 3 3 3-3 5 5" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+        />
+      </symbol>
+      <symbol id="i-news" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+        <path d="M7 8h4v4H7zm7 0h3m-3 3h3M7 15h10" />
+      </symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24">
+        <path
+          d="M12 3.5a8.5 8.5 0 1 0 0 17h1.2a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1-2.6h1.2A3.7 3.7 0 0 0 20.5 11c0-4.1-3.8-7.5-8.5-7.5Z"
+        />
+        <path d="M7.5 11h.01M10 7.5h.01m5 1h.01" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M13 5h6v6M19 5l-8 8" />
+        <path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M6 17h12" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path
+          d="M19 8a7.5 7.5 0 0 0-13.4-1.5M5 4v3.5h3.5M5 16a7.5 7.5 0 0 0 13.4 1.5M19 20v-3.5h-3.5"
+        />
+      </symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1.5" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Daydream home">
+          <span class="brand-mark"
+            ><svg><use href="#i-sparkle" /></svg
+          ></span>
+          <span>daydream<span class="brand-dot">.</span></span>
+        </a>
+        <div class="workspace-label">
+          WORKSPACES
+          <button
+            type="button"
+            id="new-space"
+            class="space-add"
+            aria-label="New workspace"
+            title="New workspace"
+          >
+            +
+          </button>
+        </div>
+        <nav
+          class="side-nav"
+          id="space-list"
+          aria-label="Workspaces"
+        ></nav>
+        <div id="app-section" hidden>
+          <div class="workspace-label apps-label">MY APPS</div>
+          <div id="app-list" class="app-list"></div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="workspace-label second-label">MAKE IT YOURS</div>
+        <p class="sidebar-copy">
+          A tiny corner of the internet. Mostly empty. Mostly yours.
+        </p>
+        <form id="theme-form" class="theme-form" autocomplete="off">
+          <label class="sidebar-theme"
+            ><span class="theme-orb"></span
+            ><input
+              id="theme-input"
+              type="text"
+              aria-label="Change the look of the website"
+              placeholder="any look: pink, ocean, regret…" /><button
+              type="submit"
+              aria-label="Change look"
+            >
+              <svg><use href="#i-chevron" /></svg></button
+          ></label>
+          <div class="theme-chips">
+            <button type="button" data-theme-choice="original">Original</button
+            ><button type="button" data-theme-choice="blue">Blue</button
+            ><button type="button" data-theme-choice="matrix">Matrix</button
+            ><button type="button" data-theme-choice="cyberpunk">Cyberpunk</button
+            ><button type="button" data-theme-choice="ubuntu">Ubuntu</button
+            ><button type="button" data-theme-choice="windows xp">XP</button
+            ><button type="button" data-theme-choice="windows 98">98</button>
+          </div>
+          <p id="theme-feedback" class="theme-feedback" role="status"></p>
+        </form>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-sparkle">✳</span>
+            <div>
+              <strong>Made for curiosity.</strong>
+              <p>Type it. Hope for the best. Usually works.</p>
+            </div>
+          </div>
+          <button class="ai-settings" id="ai-settings" type="button">
+            <span class="status-dot"></span
+            ><span id="ai-settings-label">AI settings</span
+            ><svg><use href="#i-arrow" /></svg>
+          </button>
+          <div class="sidebar-footer">
+            <span class="status-dot"></span> Still running. Remarkable.
+            <a class="footer-link" href="/disclaimer">Disclaimer</a>
+            <span class="version">v 1.0</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Workspace</span><svg><use href="#i-chevron" /></svg
+            ><strong id="crumb-name">My desktop</strong>
+          </div>
+          <div class="top-actions">
+            <span class="today-label" id="top-date"></span
+            ><button class="avatar" aria-label="Your workspace">✳</button>
+          </div>
+        </header>
+
+        <div class="desktop-content">
+          <div class="section-topline">
+            <span
+              ><span class="tiny-sparkle">✳</span> A PERSONAL CORNER OF THE
+              INTERNET. IT IS NOT LARGE.</span
+            ><span class="live-pill"><span></span> NOTHING IS ON FIRE</span>
+          </div>
+          <section class="hero">
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> A SMALL SPACE FOR MODERATE
+                IDEAS
+              </div>
+              <h1>Make yourself<br /><em>at home.</em></h1>
+              <p>
+                Your desktop can be anything you imagine, within reason.<br />Type
+                something. The computer will try its best.
+              </p>
+              <span
+                class="promise-pill"
+                title="Daydream shows no ads, runs no trackers and has no cookie banners. Your data is not stored in a database or logged."
+                ><span></span> No ads · no trackers · no cookies · no database · no logs · no annoying
+                                popups</span
+              >
+              <p class="hero-note">
+                We don't store your data anywhere. We don't log it either. This
+                is a free, open source website made with AI.
+              </p>
+              <div class="hero-signature">
+                <span>✳</span> YOUR SPACE, YOUR RULES. THE PHYSICS ARE NOT
+                NEGOTIABLE.
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <span class="art-star star-one">✦</span
+              ><span class="art-star star-two">✳</span
+              ><span class="art-star star-three">✧</span>
+              <div class="planet"><span></span></div>
+              <div class="art-caption">
+                a universe of<br /><strong>your own making.</strong> no refunds.
+              </div>
+            </div>
+            <div class="hero-index">01 / YOUR SPACE</div>
+          </section>
+
+          <section class="prompt-section" aria-labelledby="prompt-title">
+            <div class="section-heading">
+              <div>
+                <div class="overline">
+                  <span>✳</span> THE MAGIC STARTS HERE. SORT OF.
+                </div>
+                <h2 id="prompt-title">What are we making today?</h2>
+                <p>
+                  Try a built-in command, or connect an AI for ideas. It has
+                  plenty. Quality varies.
+                </p>
+              </div>
+              <span class="heading-decoration">✺</span>
+            </div>
+            <form id="command-form" class="prompt-box">
+              <span class="prompt-icon"
+                ><svg><use href="#i-sparkle" /></svg
+              ></span>
+              <label class="sr-only" for="command-input"
+                >Describe what you want to create</label
+              >
+              <input
+                id="command-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Describe something. Be brave. Or at least specific."
+                required
+                maxlength="2000"
+              />
+              <span class="prompt-hint">JUST ASK <span>↵</span></span>
+              <button type="submit" class="submit-button" aria-label="Create">
+                <svg><use href="#i-arrow" /></svg>
+              </button>
+            </form>
+            <form id="image-command-form" class="prompt-box image-prompt" autocomplete="off">
+              <span class="prompt-icon"
+                ><svg><use href="#i-image" /></svg
+              ></span>
+              <label class="sr-only" for="image-command-input"
+                >Describe the image you want</label
+              >
+              <input
+                id="image-command-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Or only an image: a lighthouse at sunset…"
+                required
+                maxlength="500"
+              />
+              <span class="prompt-hint">IMAGE AI <span>↵</span></span>
+              <button type="submit" class="submit-button" aria-label="Generate image">
+                <svg><use href="#i-arrow" /></svg>
+              </button>
+            </form>
+            <div class="suggestions">
+              <span>TRY ASKING</span
+              ><button data-image data-command="a lighthouse at sunset">
+                Generate an image of … <span>↗</span></button
+              ><button data-command="Show the latest news about Ukraine">
+                Latest news about Ukraine <span>↗</span></button
+              ><button data-command="Make a study about birds">
+                Make a study about birds <span>↗</span></button
+              ><button data-command="Build a functional calculator">
+                Build a functional calculator <span>↗</span>
+              </button>
+            </div>
+            <div id="progress" class="progress" hidden>
+              <div
+                class="progress-bar"
+                role="progressbar"
+                aria-label="Build progress"
+              >
+                <i></i>
+              </div>
+              <div class="progress-row">
+                <span class="progress-label" aria-live="polite"></span
+                ><button type="button">Cancel</button>
+              </div>
+            </div>
+            <p
+              id="feedback"
+              class="feedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </section>
+
+          <section class="workspace-section" aria-labelledby="workspace-title">
+            <div class="section-heading workspace-heading">
+              <div>
+                <div class="overline">
+                  <span>✳</span> YOUR LITTLE UNIVERSE (POPULATION: WHATEVER YOU
+                  MAKE)
+                </div>
+                <h2 id="workspace-title">
+                  A space to make your own<span class="heading-dot">.</span>
+                </h2>
+                <p>
+                  Everything you create, right where you left it. Unlike your
+                  keys.
+                </p>
+              </div>
+              <button class="text-button" id="clear-button">
+                Clear desktop <span>↗</span>
+              </button>
+            </div>
+            <div id="windows" class="window-grid"></div>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon">
+                <svg><use href="#i-plus" /></svg>
+              </div>
+              <div>
+                <strong>Nothing here yet. Bold minimalism.</strong>
+                <p>
+                  Your creations will live here. Start with an idea above. Any
+                  idea. We have low standards.
+                </p>
+              </div>
+              <span class="empty-arrow">↗</span>
+            </div>
+          </section>
+          <footer class="main-footer">
+            <span>BUILT FOR WHATEVER IS ON YOUR MIND <span>✳</span></span
+            ><span>STAY CURIOUS. HYDRATE.</span>
+          </footer>
+        </div>
+      </main>
+
+      <aside class="rightbar">
+        <div class="right-header">
+          <span>THE LITTLE THINGS</span><span>✳</span>
+        </div>
+        <div class="right-intro">
+          <span class="mini-icon">✦</span>
+          <p>A moment for<br /><strong>right now.</strong> It passed.</p>
+          <span class="right-intro-star">✧</span>
+        </div>
+        <div class="widget weather-widget">
+          <div class="widget-top"><span>WEATHER</span><span>☀</span></div>
+          <div
+            id="side-weather-out"
+            class="side-weather-out"
+            aria-live="polite"
+          >
+            Checking the sky…
+          </div>
+          <form id="side-weather" class="side-weather-form">
+            <input
+              id="side-city"
+              type="text"
+              placeholder="Enter a city. Any city."
+              maxlength="60"
+              autocomplete="off"
+              aria-label="City"
+            /><button type="submit">Go</button>
+          </form>
+        </div>
+        <div class="widget clock-widget">
+          <div class="widget-top">
+            <span>YOUR LOCAL TIME</span><svg><use href="#i-arrow" /></svg>
+          </div>
+          <div class="clock-face" aria-label="Analog clock">
+            <span class="clock-dot"></span><span class="hand hour-hand"></span
+            ><span class="hand minute-hand"></span
+            ><span class="hand second-hand"></span><i class="tick t12"></i
+            ><i class="tick t3"></i><i class="tick t6"></i
+            ><i class="tick t9"></i>
+          </div>
+          <div class="clock-bottom">
+            <div>
+              <strong id="digital-clock">--:--</strong
+              ><span id="clock-date">Today</span>
+            </div>
+            <span class="clock-star">✳</span>
+          </div>
+        </div>
+        <div class="widget news-widget">
+          <div class="widget-top"><span id="side-news-title">NEWS</span><span>✦</span></div>
+          <ul id="side-news-out" class="side-news-out" aria-live="polite">
+            <li class="side-news-note">Fetching reality…</li>
+          </ul>
+          <button type="button" id="side-news-more" class="side-news-more" hidden>Show more ↗</button>
+        </div>
+        <div class="widget inspiration-widget">
+          <div class="widget-top">
+            <span>A LITTLE REMINDER</span><span>✳</span>
+          </div>
+          <div class="quote-mark">“</div>
+          <p id="quote-text">
+            There are several wrong ways to make this space <em>yours.</em> Try
+            anyway.
+          </p>
+          <div class="quote-bottom">
+            <span>MAKE SOMETHING. ANYTHING.</span><button type="button" id="quote-refresh" class="quote-refresh" aria-label="New quote">↗</button>
+          </div>
+        </div>
+        <div class="right-bottom">
+          <div class="right-bottom-icon">✦</div>
+          <p>
+            YOUR SPACE IS<br /><strong>FULL OF POSSIBILITY.</strong> AND SOME
+            EMPTY SPACE.
+          </p>
+          <span>✳</span>
+        </div>
+      </aside>
+    </div>
+    <div
+      id="setup"
+      class="setup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="setup-title"
+      hidden
+    >
+      <div class="setup-card">
+        <div class="overline"><span>✳</span> WELCOME TO DAYDREAM</div>
+        <div class="setup-tabs" role="tablist">
+          <button type="button" role="tab" class="setup-tab" data-tab="general" aria-selected="true">General</button>
+          <button type="button" role="tab" class="setup-tab" data-tab="ai" aria-selected="false">AI</button>
+          <button type="button" role="tab" class="setup-tab" data-tab="images" aria-selected="false">Images</button>
+          <button type="button" role="tab" class="setup-tab" data-tab="news" aria-selected="false">News</button>
+        </div>
+        <div class="language-row" data-pane="general">
+          <label for="language-select">Your language</label>
+          <select id="language-select" data-no-i18n></select>
+        </div>
+        <p class="setup-help" data-pane="general">
+          Used for the whole website. The AI also writes its answers and apps
+          in this language.
+        </p>
+        <h2 id="setup-title" data-pane="ai">
+          Choose your AI<span class="heading-dot">.</span>
+        </h2>
+        <p class="setup-lead" data-pane="ai">
+          Daydream needs an AI to build things. It has the ambition but not the
+          brain. Pick one. You can change your mind later. Most people do.
+        </p>
+        <div class="setup-options" data-pane="ai" role="radiogroup" aria-label="AI provider">
+          <button
+            type="button"
+            class="setup-option"
+            role="radio"
+            aria-checked="false"
+            data-provider="gemini"
+          >
+            <strong>Google Gemini</strong><span>Fast · free or paid key</span>
+          </button>
+          <button
+            type="button"
+            class="setup-option"
+            role="radio"
+            aria-checked="false"
+            data-provider="openai"
+          >
+            <strong>OpenAI</strong><span>Fast · paid usage</span>
+          </button>
+          <button
+            type="button"
+            class="setup-option"
+            role="radio"
+            aria-checked="false"
+            data-provider="openrouter"
+          >
+            <strong>OpenRouter</strong><span>Many models · one key</span>
+          </button>
+          <button
+            type="button"
+            class="setup-option"
+            role="radio"
+            aria-checked="false"
+            data-provider="ollama"
+          >
+            <strong>Local with Ollama</strong
+            ><span>Slow · private and free</span>
+          </button>
+        </div>
+        <form id="setup-form" class="setup-form" data-pane="ai" hidden>
+          <div id="setup-key-row">
+            <label for="setup-key" id="setup-key-label">API key</label>
+            <input
+              id="setup-key"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="400"
+              placeholder="Paste your key"
+            />
+            <p class="setup-help" id="setup-key-saved" hidden>
+              A key is already saved. Leave this empty to keep using it.
+            </p>
+            <p class="setup-help">
+              <a id="setup-link" target="_blank" rel="noopener noreferrer"></a>
+              · The key stays in this browser's local storage.
+            </p>
+          </div>
+          <div id="setup-cloud-model-row">
+            <label for="setup-cloud-model">Model</label>
+            <input
+              id="setup-cloud-model"
+              list="setup-model-list"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="100"
+            />
+            <datalist id="setup-model-list"></datalist>
+            <p class="setup-help">
+              Pick a suggestion or type any model name your account can use.
+            </p>
+          </div>
+          <div id="setup-free-row" hidden>
+            <label class="setup-check"
+              ><input id="setup-free" type="checkbox" /> Use a free model</label
+            >
+            <p class="setup-help">
+              Picks a free model automatically. Needs no credit, but can be
+              slower, busier and less capable.
+            </p>
+          </div>
+          <div id="setup-search-row" hidden>
+            <label class="setup-check"
+              ><input id="setup-search" type="checkbox" /> Google Search
+              (real-time information)</label
+            >
+            <p class="setup-help">
+              Lets Gemini look up current facts, like news, prices or scores,
+              before it builds an app. Makes generating a bit slower.
+            </p>
+          </div>
+          <div id="setup-web-row" hidden>
+            <label class="setup-check"
+              ><input id="setup-web" type="checkbox" /> Web search (real-time
+              information)</label
+            >
+            <p class="setup-help">
+              Lets the AI look up current facts, like news, prices or scores,
+              on the internet. Slower, and may cost a little extra credit.
+            </p>
+          </div>
+          <div id="setup-ollama-row" hidden>
+            <label for="setup-model">Model</label>
+            <select id="setup-model"></select>
+            <p class="setup-help" id="setup-ollama-help"></p>
+          </div>
+          <div class="setup-actions">
+            <button type="submit" class="setup-primary" id="setup-submit">
+              Connect
+            </button>
+          </div>
+          <p id="setup-status" class="setup-status" role="status"></p>
+        </form>
+        <form id="image-form" class="setup-form image-setup" data-pane="images">
+          <h3>Image generation</h3>
+          <p class="setup-help">
+            Optional. Lets you ask for pictures, like “draw a lighthouse at
+            sunset”. Artistic talent not included, but the AI has some.
+          </p>
+          <div
+            class="setup-options"
+            role="radiogroup"
+            aria-label="Image provider"
+          >
+            <button
+              type="button"
+              class="image-option"
+              role="radio"
+              aria-checked="false"
+              data-image-provider="off"
+            >
+              <strong>Off</strong><span>No images</span>
+            </button>
+            <button
+              type="button"
+              class="image-option"
+              role="radio"
+              aria-checked="false"
+              data-image-provider="pollinations"
+            >
+              <strong>Pollinations.ai</strong><span>Free · no key</span>
+            </button>
+            <button
+              type="button"
+              class="image-option"
+              role="radio"
+              aria-checked="false"
+              data-image-provider="cloudflare"
+            >
+              <strong>Cloudflare Workers AI</strong
+              ><span>Free tier · token</span>
+            </button>
+          </div>
+          <div id="image-cf-row" hidden>
+            <label for="image-account">Cloudflare account ID</label>
+            <input
+              id="image-account"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="40"
+            />
+            <label for="image-token">API token</label>
+            <input
+              id="image-token"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="220"
+              placeholder="Paste your token"
+            />
+            <p class="setup-help" id="image-token-saved" hidden>
+              A token is already saved. Leave this empty to keep using it.
+            </p>
+            <label for="image-model">Model</label>
+            <input
+              id="image-model"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="120"
+            />
+            <p class="setup-help">
+              <a
+                href="https://dash.cloudflare.com/profile/api-tokens"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Create a token</a
+              >
+              with the “Workers AI” permission.               The token stays in this
+                            browser's local storage.
+            </p>
+          </div>
+          <p class="setup-help" id="image-privacy" hidden>
+            Your image descriptions are sent to Pollinations.ai. Nothing else
+            is.
+          </p>
+          <div class="setup-actions">
+            <button
+              type="submit"
+              class="setup-primary"
+              id="image-submit"
+              disabled
+            >
+              Save image settings
+            </button>
+          </div>
+          <p id="image-status" class="setup-status" role="status"></p>
+        </form>
+        <form id="news-form" class="setup-form image-setup" data-pane="news">
+          <h3>News alerts</h3>
+          <p class="setup-help">
+            Optional. Get a notification when your country's news source
+            publishes something new, while Daydream is open. Reality, delivered
+            in small doses.
+          </p>
+          <label for="news-country">Your country</label>
+          <select id="news-country"></select>
+          <p class="setup-help" id="news-detected"></p>
+          <label class="setup-check"
+            ><input id="news-enabled" type="checkbox" /> Notify me about new
+            headlines</label
+          >
+          <div class="setup-actions">
+            <button type="submit" class="setup-primary">
+              Save news settings
+            </button>
+          </div>
+          <p id="news-status" class="setup-status" role="status"></p>
+        </form>
+        <p class="setup-help" data-pane="general">
+          <button type="button" class="setup-skip" id="forget-keys">Forget my keys and AI settings</button>
+          <span id="forget-status" role="status"></span>
+        </p>
+        <button type="button" class="setup-skip" id="setup-skip">
+          Skip for now
+        </button>
+      </div>
+    </div>
+    <div id="floating"></div>
+    <div class="taskbar" aria-label="Desktop taskbar">
+      <div class="taskbar-brand">✳</div>
+      <span class="taskbar-divider"></span
+      ><span class="taskbar-label" id="task-name">MY DESKTOP</span>
+      <div id="taskbar-items"></div>
+      <div class="taskbar-end">
+        <span id="taskbar-weather"></span><span id="taskbar-clock"></span
+        ><span class="taskbar-online"></span>
+      </div>
+    </div>
+  </body>
+</html>

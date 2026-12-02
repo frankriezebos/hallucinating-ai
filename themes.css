@@ -1,0 +1,210 @@
+/* Theme re-skins. Variables like --font, --on-accent, --btn-img are also read by generated apps (see paletteCss in app.js). */
+.theme-blue{--on-accent:#0f2236;--scheme:dark}
+.theme-matrix{--on-accent:#06130a;--scheme:dark;--font:"Cascadia Mono",Consolas,"Courier New",monospace;--ctl-radius:2px}
+.theme-xp{--bg:#ece9d8;--panel:#fff;--panel-2:#f3f1e4;--line:#aca899;--text:#111;--muted:#5b5b52;--accent:#245edb;--accent-soft:#0a246a;--hero:#d6e4f7;--hero-dark:#0a246a;--on-accent:#fff;--scheme:light;--font:Tahoma,"Segoe UI",Verdana,sans-serif;--ctl-radius:3px;--btn-img:linear-gradient(#5b9bf5,#245edb 55%,#1c4fc0);--btn-border:#003c74;color-scheme:light}
+
+/* Sidebar look changer */
+.theme-form{margin-top:16px}
+.theme-form .sidebar-theme{margin-top:0;padding:8px 8px 8px 9px;cursor:text}
+.theme-form input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:11px}
+.theme-form input::placeholder{color:#85838f}
+.theme-form .sidebar-theme:focus-within{border-color:var(--accent)}
+.theme-form .sidebar-theme button{background:none;border:0;color:inherit;display:grid;place-items:center;padding:2px}
+.theme-form .sidebar-theme button svg{margin:0}
+.theme-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.theme-chips button{background:transparent;border:1px solid var(--line);border-radius:5px;color:var(--text);font-size:10px;padding:5px 8px;opacity:.8}
+.theme-chips button:hover{border-color:var(--accent);opacity:1}
+.theme-feedback{min-height:12px;margin:8px 2px 0;font-size:10px;color:var(--accent-soft)}
+.theme-feedback.error{color:#f3a5a5}
+.theme-xp .theme-form input,.theme-xp .theme-feedback{color:#111!important}
+.theme-xp .theme-chips button{background:linear-gradient(#fff,#ece9d8);border-color:#003c74;border-radius:3px;color:#111}
+.theme-xp .theme-feedback.error{color:#b00020!important}
+/* Custom (AI-designed) theme: everything comes from the CSS variables set on <body> by themeVariables() in app.js */
+.theme-custom{color-scheme:light dark;font-family:var(--font)}
+.theme-custom :is(button,input){font-family:inherit}
+.theme-custom :is(.hero h1,.section-heading h2,.right-intro p,.inspiration-widget p,.window-body .weather-temp,.brand){font-family:var(--font)}
+.theme-custom .app-shell{background:var(--desk-bg,var(--bg))}
+.theme-custom :is(.sidebar,.rightbar,.topbar){background:color-mix(in srgb,var(--panel) 88%,transparent);border-color:var(--line)}
+.theme-custom :is(.sidebar,.rightbar,.desktop-content,.topbar) *:not(svg):not(path){color:var(--text)}
+.theme-custom :is(.workspace-label,.workspace-label span,.sidebar-copy,.sidebar-footer,.version,.today-label,.breadcrumb,.section-topline,.overline,.section-heading p,.prompt-hint,.suggestions>span,.empty-state p,.main-footer,.right-header,.widget-top,.clock-bottom div span,.quote-bottom,.right-bottom p,.sidebar-note p,.sidebar-theme small,.window-body small,.feedback,.theme-feedback,.nav-item,.app-open,.right-intro p){color:var(--muted)!important}
+.theme-custom .right-intro p strong,.theme-custom .nav-item{font-family:inherit}
+.theme-custom :is(.brand-dot,.tiny-sparkle,.heading-dot,.overline span,.note-sparkle,.right-header span:last-child,.text-button span,.main-footer span span,.window-header svg,.empty-arrow,.app-open svg,.quote-mark,.clock-star){color:var(--accent-soft)!important}
+.theme-custom :is(.nav-item.active,.nav-item.active *){color:var(--on-accent)!important}
+.theme-custom .nav-item.active,.theme-custom .app-row:hover{background:var(--accent)}
+.theme-custom .app-row:hover :is(.app-open,.app-open svg,.float-button){color:var(--on-accent)!important}
+.theme-custom .nav-indicator{background:var(--on-accent)}
+.theme-custom :is(.brand-mark,.submit-button){background:var(--accent);color:var(--on-accent);border:0}
+.theme-custom .brand-mark *,.theme-custom .submit-button svg{color:var(--on-accent)!important}
+.theme-custom :is(.widget,.window-card,.prompt-box,.sidebar-note,.sidebar-theme,.inspiration-widget,.empty-state,.live-pill){background:var(--panel);border-color:var(--line)}
+.theme-custom :is(.widget,.window-card,.prompt-box,.sidebar-note,.sidebar-theme,.inspiration-widget,.empty-state,.hero,.suggestions button,.theme-chips button,.live-pill){border-radius:var(--t-radius)}
+.theme-custom :is(.prompt-icon,.mini-icon,.empty-icon,.avatar){background:var(--panel-2);border-color:var(--line);color:var(--text)}
+.theme-custom .prompt-box:focus-within,.theme-custom .sidebar-theme:focus-within{border-color:var(--accent)}
+.theme-custom .prompt-box input::placeholder,.theme-custom .theme-form input::placeholder{color:var(--muted)}
+.theme-custom .suggestions button,.theme-custom .theme-chips button,.theme-custom .text-button{background:transparent;border-color:var(--line)}
+.theme-custom .suggestions button:hover,.theme-custom .theme-chips button:hover{border-color:var(--accent)}
+.theme-custom .hero{background:var(--hero)}
+.theme-custom .hero :is(h1,p,.eyebrow,.hero-signature,.art-caption,.hero-index){color:var(--hero-dark)!important}
+.theme-custom .hero:after{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 65%)}
+.theme-custom .planet{background:radial-gradient(circle at 30% 23%,color-mix(in srgb,var(--accent) 35%,#fff) 0,var(--accent) 55%,color-mix(in srgb,var(--accent) 55%,#000) 100%)}
+.theme-custom .orbit{border-color:color-mix(in srgb,var(--hero-dark) 30%,transparent)}
+.theme-custom :is(.sidebar-divider,.clock-bottom,.main-footer,.window-header,.right-header,.right-bottom,.taskbar){border-color:var(--line)}
+.theme-custom .sidebar-divider,.theme-custom .taskbar-divider{background:var(--line)}
+.theme-custom .clock-face{background:var(--panel-2);border-color:var(--line);box-shadow:0 0 0 7px var(--panel),0 0 0 8px var(--line)}
+.theme-custom .clock-face:before{border-color:var(--line)}
+.theme-custom :is(.hand,.tick,.clock-dot){background:var(--text)}
+.theme-custom .second-hand{background:var(--accent)}
+.theme-custom .window-body,.theme-custom .window-body :is(a,.weather-detail){color:var(--text)!important}
+.theme-custom .window-body a:hover{color:var(--accent-soft)!important}
+.theme-custom .window-header{background:var(--panel-2)}
+.theme-custom .status-dot,.theme-custom .live-pill span,.theme-custom .taskbar-online{background:var(--accent)}
+.theme-custom .taskbar{background:var(--taskbar-bg);color:var(--text)}
+.theme-custom .taskbar :is(.taskbar-label,.taskbar-end,.taskbar-end *,.taskbar-brand){color:var(--text)}
+.theme-custom #taskbar-items button{background:var(--panel-2);color:var(--text);border-radius:calc(var(--t-radius) / 2)}
+.theme-custom #taskbar-items .app-task.open{border-color:var(--accent)}
+.theme-custom .float-window{background:var(--panel);border-color:var(--line);border-radius:var(--t-radius)}
+.theme-custom .float-header{background:var(--title-bg,var(--panel-2));border-color:var(--line);color:var(--title-text)}
+.theme-custom .float-header strong,.theme-custom .float-header>svg,.theme-custom .float-button,.theme-custom .float-button svg{color:var(--title-text)!important}
+.theme-custom .float-button:hover{background:rgba(127,127,127,.3)}
+.theme-custom .theme-form input{color:var(--text)}
+.theme-custom .progress-bar{background:var(--panel-2)}
+.theme-custom .app-list{overflow-x:hidden}
+
+/* Cyberpunk + Ubuntu */
+.quote-refresh{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+.quote-refresh:hover{color:var(--accent)}
+.quote-refresh:disabled{opacity:.4;cursor:wait}
+.theme-cyberpunk{--bg:#0d0221;--panel:#1a0b36;--panel-2:#2a1252;--line:#4b1d7a;--accent:#ff2a9d;--accent-soft:#00f0ff;--hero:#2a1252;--hero-dark:#00f0ff;--on-accent:#12001f;--scheme:dark;--font:"Cascadia Mono",Consolas,"Courier New",monospace;--ctl-radius:0}
+.theme-ubuntu{--bg:#2c001e;--panel:#3a0b2a;--panel-2:#4a1738;--line:#5e2750;--accent:#e95420;--accent-soft:#ffb199;--hero:#77216f;--hero-dark:#fff;--on-accent:#fff;--scheme:dark;--font:Ubuntu,"Segoe UI",system-ui,sans-serif;--ctl-radius:6px}
+.theme-cyberpunk .planet{background:radial-gradient(circle at 30% 23%,#9dfaff 0,#ff2a9d 40%,#7a1fa2 75%,#2a1252 100%)}
+.theme-ubuntu .planet{background:radial-gradient(circle at 30% 23%,#ffd2c2 0,#e95420 45%,#77216f 100%)}
+.theme-cyberpunk,.theme-ubuntu,:is(.theme-cyberpunk,.theme-ubuntu) :is(button,input){font-family:var(--font)}
+.theme-cyberpunk :is(.hero h1,.section-heading h2){font-family:var(--font);letter-spacing:-1px}
+
+/* Blue + Matrix + Cyberpunk + Ubuntu: tint the neutral surfaces that styles.css hard-codes */
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) :is(.widget,.window-card,.prompt-box,.sidebar-note,.sidebar-theme,.inspiration-widget,.taskbar){background:var(--panel);border-color:var(--line)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) :is(.float-header,.nav-item.active,#taskbar-items button,#taskbar-items .app-task,.app-row:hover,.mini-icon,.empty-icon,.prompt-icon,.avatar,.float-button:hover){background:var(--panel-2)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) :is(.float-window,.live-pill,.suggestions button,.empty-state,.main-footer,.window-header,.clock-bottom,.sidebar-theme,.avatar,.mini-icon,.empty-icon,.prompt-box,.taskbar,.taskbar-divider){border-color:var(--line)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) .taskbar-divider{background:var(--line)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) .clock-face{background:var(--panel-2);border-color:var(--line);box-shadow:0 0 0 7px var(--panel),0 0 0 8px var(--line)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) :is(.hand,.tick,.clock-dot){background:var(--accent-soft)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) .nav-item.active,:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) .nav-indicator{color:var(--accent-soft)}
+:is(.theme-blue,.theme-matrix,.theme-cyberpunk,.theme-ubuntu) .nav-indicator{background:var(--accent)}
+.theme-blue .planet{background:radial-gradient(circle at 30% 23%,#dff0ff 0,#9cc8f0 30%,#5a8fd0 65%,#3a5f9f 100%)}
+.theme-matrix .planet{background:radial-gradient(circle at 30% 23%,#d4f5da 0,#8bdc9a 30%,#3f9a58 65%,#1f5a30 100%)}
+.theme-matrix{font-family:var(--font)}
+.theme-matrix :is(h1,h2,.hero h1,.section-heading h2,.right-intro p,.inspiration-widget p,.window-body .weather-temp){font-family:var(--font)}
+.theme-matrix :is(button,input){font-family:var(--font)}
+
+/* Windows XP */
+.theme-xp,.theme-xp :is(button,input){font-family:var(--font)}
+.theme-xp :is(.hero h1,.section-heading h2,.right-intro p,.inspiration-widget p,.window-body .weather-temp){font-family:var(--font);letter-spacing:0}
+.theme-xp .app-shell{background:linear-gradient(#2f6fd8 0,#78b0f0 52%,#5aa532 53%,#2f7d18 100%)}
+.theme-xp :is(.sidebar,.rightbar,.topbar){background:var(--bg);border-color:#0a4fd3}
+.theme-xp .main-content{background:linear-gradient(#2f6fd8 0,#78b0f0 52%,#5aa532 53%,#2f7d18 100%)}
+.theme-xp .topbar{background:linear-gradient(#e9f0fb,#cfdcf2);border-bottom:1px solid #0a4fd3}
+.theme-xp .desktop-content{background:var(--bg);margin:18px auto;max-width:1180px;border:3px solid #0a4fd3;border-radius:8px 8px 0 0;box-shadow:0 8px 24px rgba(0,0,40,.4);padding-top:18px}
+.theme-xp :is(.sidebar,.rightbar,.desktop-content,.topbar) :is(*:not(svg):not(path)){color:#111}
+.theme-xp :is(.workspace-label,.workspace-label span,.sidebar-copy,.sidebar-footer,.version,.today-label,.breadcrumb,.section-topline,.overline,.section-heading p,.prompt-hint,.suggestions>span,.empty-state p,.main-footer,.right-header,.widget-top,.clock-bottom div span,.quote-bottom,.right-bottom p,.sidebar-note p,.sidebar-theme small,.window-body small,.feedback){color:#5b5b52!important}
+.theme-xp :is(.brand-dot,.tiny-sparkle,.heading-dot,.overline span,.note-sparkle,.right-header span:last-child,.text-button span,.main-footer span span,.window-header svg,.empty-arrow){color:#245edb!important}
+.theme-xp .app-open svg{color:#245edb!important}
+.theme-xp .app-row:hover :is(.app-open,.app-open svg,.float-button),.theme-xp .app-row:hover .app-open{color:#fff!important}
+.theme-xp .brand-mark,.theme-xp .brand-mark *{color:#fff!important}
+.theme-xp :is(.widget,.window-card,.prompt-box,.sidebar-note,.sidebar-theme,.inspiration-widget,.empty-state){background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:none}
+.theme-xp .prompt-box{border:2px inset #aca899;border-radius:3px}
+.theme-xp .prompt-box:focus-within{border-color:#245edb}
+.theme-xp :is(.prompt-icon,.mini-icon,.empty-icon,.avatar){background:#dbe6f8;border-color:#7f9db9;color:#0a246a}
+.theme-xp :is(.nav-item.active,.app-row:hover){background:#316ac5}
+.theme-xp :is(.nav-item.active,.nav-item.active *,.app-row:hover .app-open){color:#fff!important}
+.theme-xp .nav-indicator{background:#fff}
+.theme-xp :is(.submit-button,.brand-mark){background:linear-gradient(#5b9bf5,#245edb 55%,#1c4fc0);border:1px solid #003c74;border-radius:3px;color:#fff}
+.theme-xp .submit-button svg{color:#fff!important}
+.theme-xp .submit-button:hover{background:linear-gradient(#7db2ff,#3b78ea)}
+.theme-xp .suggestions button{background:linear-gradient(#fff,#ece9d8);border:1px solid #003c74;border-radius:3px}
+.theme-xp .suggestions button:hover{border-color:#e68b2c;box-shadow:inset 0 0 0 1px #fcd68a}
+.theme-xp :is(.live-pill){border-color:#7f9db9;border-radius:3px}
+.theme-xp .live-pill span,.theme-xp .status-dot,.theme-xp .taskbar-online{background:#3fb02a}
+.theme-xp .hero{border-radius:3px;border:1px solid #7f9db9}
+.theme-xp .hero:after{background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 65%)}
+.theme-xp .hero :is(h1,p,.eyebrow,.hero-signature,.art-caption,.hero-index){color:#0a246a!important}
+.theme-xp .planet{background:radial-gradient(circle at 30% 23%,#c8f0b0 0,#6cc04a 35%,#2f7d18 70%,#1f5a10 100%)}
+.theme-xp :is(.sidebar-divider,.clock-bottom,.main-footer,.window-header,.right-header,.right-bottom){border-color:var(--line)}
+.theme-xp .sidebar-divider{background:var(--line)}
+.theme-xp .clock-face{background:#fff;border:2px solid #245edb;box-shadow:none}
+.theme-xp .clock-face:before{border-color:#c5d3ea}
+.theme-xp :is(.hand,.tick,.clock-dot){background:#111}
+.theme-xp .second-hand{background:#c0392b}
+.theme-xp .quote-mark{color:#245edb!important}
+.theme-xp .inspiration-widget{background:#fffbe0;border-color:#c9b86a}
+.theme-xp .inspiration-widget p em{color:#0a246a}
+.theme-xp .window-body{color:#111}
+.theme-xp .window-body :is(a,.weather-detail){color:#0a4fd3!important}
+.theme-xp .window-header{background:linear-gradient(#e9f0fb,#cfdcf2)}
+.theme-xp .window-close{color:#111}
+
+/* XP taskbar + Start button */
+.theme-xp .taskbar{background:linear-gradient(#3b82f0 0,#245edb 12%,#1f55cc 88%,#1941a5 100%);border-top:1px solid #0b3da8;color:#fff}
+.theme-xp .taskbar :is(.taskbar-label,.taskbar-end,.taskbar-end *){color:#fff}
+.theme-xp .taskbar-divider{background:rgba(255,255,255,.35)}
+.theme-xp .taskbar-brand{align-self:stretch;display:flex;align-items:center;margin:0 4px 0 -21px;padding:0 22px 0 16px;background:linear-gradient(#5cc050,#3a9a2b 50%,#2c7d20);border-radius:0 14px 14px 0;box-shadow:inset -1px 0 0 rgba(0,0,0,.3);color:#fff;font-style:italic;font-weight:700}
+.theme-xp .taskbar-brand:after{content:" start";font-size:14px;margin-left:6px}
+.theme-xp #taskbar-items button{background:linear-gradient(#4a8ef2,#2a62d6);color:#fff;border:1px solid #0b3da8;border-radius:3px;padding:6px 10px}
+.theme-xp #taskbar-items .app-task.open{background:linear-gradient(#1a46ad,#2552c0);box-shadow:inset 1px 1px 3px rgba(0,0,0,.45);color:#fff;border-color:#0b3da8}
+
+/* XP floating windows */
+.theme-xp .float-window{background:var(--bg);border:3px solid #0a4fd3;border-top:0;border-radius:8px 8px 0 0;box-shadow:3px 6px 18px rgba(0,0,40,.45)}
+.theme-xp .float-header{height:30px;background:linear-gradient(#3a8cf7 0,#0a58e0 10%,#0453d9 80%,#0a46bf 100%);border-bottom:1px solid #0a246a;border-radius:6px 6px 0 0;color:#fff}
+.theme-xp .float-header strong,.theme-xp .float-header>svg{color:#fff!important;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.theme-xp .float-button{width:22px;height:22px;background:linear-gradient(#5b9bf5,#245edb);border:1px solid #fff;border-radius:3px;color:#fff}
+.theme-xp .float-button:hover{background:linear-gradient(#7db2ff,#3b78ea);color:#fff}
+.theme-xp .float-button[data-act=close],.theme-xp .float-controls .float-button:last-child{background:linear-gradient(#e8836a,#c9452a);}
+.theme-xp .float-button svg{color:#fff}
+
+/* Windows 98 */
+.theme-98{--bg:#c0c0c0;--panel:#fff;--panel-2:#dfdfdf;--line:#808080;--text:#000;--muted:#404040;--accent:#000080;--accent-soft:#000080;--hero:#c0c0c0;--hero-dark:#000;--on-accent:#fff;--scheme:light;--font:"MS Sans Serif","Microsoft Sans Serif",Tahoma,Arial,sans-serif;--ctl-radius:0px;--btn-border:#000;color-scheme:light}
+.theme-98,.theme-98 :is(button,input){font-family:var(--font)}
+.theme-98 :is(.hero h1,.section-heading h2,.right-intro p,.inspiration-widget p,.window-body .weather-temp,.brand){font-family:var(--font);letter-spacing:0}
+.theme-98 :is(.app-shell,.main-content){background:#008080}
+.theme-98 :is(.sidebar,.rightbar,.topbar){background:#c0c0c0;border:0;box-shadow:inset -1px -1px #404040,inset 1px 1px #fff}
+.theme-98 .desktop-content{background:#c0c0c0;margin:16px auto;max-width:1180px;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px #000;padding-top:18px}
+.theme-98 :is(.sidebar,.rightbar,.desktop-content,.topbar) *:not(svg):not(path){color:#000;border-radius:0!important}
+.theme-98 :is(.workspace-label,.workspace-label span,.sidebar-copy,.sidebar-footer,.version,.today-label,.breadcrumb,.section-topline,.overline,.section-heading p,.prompt-hint,.suggestions>span,.empty-state p,.main-footer,.right-header,.widget-top,.clock-bottom div span,.quote-bottom,.right-bottom p,.sidebar-note p,.sidebar-theme small,.window-body small,.feedback,.theme-feedback){color:#404040!important}
+.theme-98 :is(.brand-dot,.tiny-sparkle,.heading-dot,.overline span,.note-sparkle,.right-header span:last-child,.text-button span,.main-footer span span,.window-header svg,.empty-arrow,.app-open svg,.quote-mark){color:#000080!important}
+.theme-98 .brand-mark,.theme-98 .brand-mark *{color:#fff!important}
+.theme-98 :is(.brand-mark,.submit-button){background:#000080;border:2px solid;border-color:#fff #000 #000 #fff;border-radius:0;color:#fff}
+.theme-98 .submit-button svg{color:#fff!important}
+.theme-98 :is(.widget,.window-card,.sidebar-note,.sidebar-theme,.inspiration-widget,.empty-state,.live-pill,.prompt-box,.hero){background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;border-radius:0;box-shadow:inset 1px 1px #000;margin-left:0}
+.theme-98 :is(.sidebar-note,.live-pill,.hero){background:#c0c0c0}
+.theme-98 .hero:after{display:none}
+.theme-98 .planet{background:radial-gradient(circle at 30% 23%,#fff 0,#c0c0c0 40%,#808080 100%)}
+.theme-98 :is(.prompt-icon,.mini-icon,.empty-icon,.avatar){background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;color:#000}
+.theme-98 :is(.nav-item.active,.app-row:hover){background:#000080}
+.theme-98 :is(.nav-item.active,.nav-item.active *,.app-row:hover :is(.app-open,.app-open svg,.float-button)){color:#fff!important}
+.theme-98 .nav-indicator{background:#fff}
+.theme-98 .suggestions button,.theme-98 .theme-chips button,.theme-98 .text-button,.theme-98 .progress-row button{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;color:#000}
+.theme-98 .suggestions button:active,.theme-98 .theme-chips button:active{border-color:#404040 #fff #fff #404040}
+.theme-98 .status-dot,.theme-98 .live-pill span,.theme-98 .taskbar-online{background:#008000}
+.theme-98 :is(.sidebar-divider,.clock-bottom,.main-footer,.window-header,.right-header,.right-bottom){border-color:#808080}
+.theme-98 .sidebar-divider{background:#808080}
+.theme-98 .clock-face{background:#fff;border:2px solid #000;box-shadow:none}
+.theme-98 .clock-face:before{border-color:#c0c0c0}
+.theme-98 :is(.hand,.tick,.clock-dot){background:#000}
+.theme-98 .second-hand{background:#f00}
+.theme-98 .inspiration-widget{background:#ffffe1}
+.theme-98 .window-body{color:#000}
+.theme-98 .window-body :is(a,.weather-detail){color:#0000ee!important}
+.theme-98 .window-header{background:#c0c0c0}
+.theme-98 :is(.theme-form input,.prompt-box input){color:#000}
+.theme-98 .taskbar{background:#c0c0c0;border-top:2px solid #fff;box-shadow:0 -1px #808080;color:#000}
+.theme-98 .taskbar :is(.taskbar-label,.taskbar-end,.taskbar-end *){color:#000}
+.theme-98 .taskbar-divider{background:#808080}
+.theme-98 .taskbar-brand{display:flex;align-items:center;padding:3px 8px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;color:#000;font-size:15px}
+.theme-98 .taskbar-brand:after{content:" Start";font-size:12px;font-weight:700;margin-left:5px}
+.theme-98 #taskbar-items button{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;padding:4px 10px}
+.theme-98 #taskbar-items .app-task.open{background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px;border-color:#404040 #fff #fff #404040;font-weight:700;color:#000}
+.theme-98 .float-window{background:#c0c0c0;border:2px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;border-radius:0;box-shadow:1px 1px #000,3px 3px 0 rgba(0,0,0,.25);padding:2px}
+.theme-98 .float-header{height:22px;background:linear-gradient(90deg,#000080,#1084d0);border:0;border-radius:0;color:#fff}
+.theme-98 .float-header strong,.theme-98 .float-header>svg{color:#fff!important}
+.theme-98 .float-button{width:18px;height:16px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;color:#000}
+.theme-98 .float-button:hover{background:#c0c0c0;color:#000}
+.theme-98 .float-button svg{color:#000;width:11px;height:11px}
+
