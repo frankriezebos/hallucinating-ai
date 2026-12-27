@@ -40,6 +40,43 @@
   --card-shadow: 2px 4px 18px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
+/* ── Light mode (body.mode-light, set by app.js) ────────────── */
+body.mode-light {
+  color-scheme: light;
+  --scheme: light;
+  --bg: #f2efe7;
+  --panel: #fffdf8;
+  --panel-2: #e9e4d8;
+  --line: #cfc7b6;
+  --text: #211f1b;
+  --muted: #6d675d;
+  --accent: #6a55d7;
+  --accent-soft: #5641b8;
+  --hero: #4b3d92;
+  --hero-dark: #f6f2ea;
+  --green: #2f7d52;
+  --pin-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  --card-shadow: 2px 4px 14px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.12);
+  --cork: #b39a72;
+  --cork-bg:
+    radial-gradient(ellipse at 20% 30%, #e7d3ab 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, #d8c096 0%, transparent 45%),
+    radial-gradient(ellipse at 55% 20%, #e2cca3 0%, transparent 40%),
+    radial-gradient(ellipse at 10% 80%, #e9d6b0 0%, transparent 50%), #ddc7a0;
+}
+body.mode-light :is(.suggestions > span, .suggestions button span) {
+  color: #6b655c;
+}
+body.mode-light .suggestions button {
+  border-color: #c7bfae;
+  background: rgba(255, 255, 255, 0.6);
+  color: #3a362f;
+}
+body.mode-light .suggestions button:hover {
+  border-color: var(--accent);
+  color: #1c1b19;
+}
+
 /* ── Resets ─────────────────────────────────────────────────── */
 * {
   box-sizing: border-box;
@@ -322,9 +359,6 @@ svg {
 .cb-prompt:focus-within {
   border-color: var(--accent);
 }
-.cb-prompt + .cb-prompt {
-  margin-top: 8px;
-}
 .prompt-icon {
   display: grid;
   place-items: center;
@@ -359,6 +393,12 @@ svg {
 .prompt-hint span {
   font-size: 13px;
   margin-left: 3px;
+}
+body.mode-light .prompt-hint {
+  color: #57534c;
+}
+body.mode-light .cb-prompt input::placeholder {
+  color: #6d675d;
 }
 .submit-button {
   width: 37px;
@@ -512,6 +552,15 @@ svg {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.35);
   margin: 0;
+}
+body.mode-light .cb-empty {
+  color: rgba(60, 45, 20, 0.55);
+}
+body.mode-light .cb-empty strong {
+  color: rgba(45, 33, 12, 0.72);
+}
+body.mode-light .cb-empty p {
+  color: rgba(55, 41, 18, 0.7);
 }
 
 /* ── Pinned widget card ─────────────────────────────────────── */
@@ -937,123 +986,15 @@ svg {
   opacity: 1;
 }
 
-/* ── Theme panel (floating palette button) ──────────────────── */
-.cb-theme-bar {
-  position: fixed;
-  bottom: 60px;
-  right: 16px;
-  z-index: 400;
-}
-.cb-theme-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  font-size: 18px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.cb-theme-toggle:hover {
-  border-color: var(--accent);
-}
-.cb-theme-panel {
-  position: absolute;
-  right: 0;
-  bottom: 50px;
-  width: 240px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-}
-.theme-form .sidebar-theme {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 8px 8px 9px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--text);
-  cursor: text;
-  margin-bottom: 8px;
-}
-.theme-form .sidebar-theme:focus-within {
-  border-color: var(--accent);
-}
-.theme-form input {
-  flex: 1;
-  min-width: 0;
-  background: none;
-  border: 0;
-  outline: 0;
-  color: var(--text);
-  font-size: 11px;
-}
-.theme-form input::placeholder {
-  color: #85838f;
-}
-.theme-form .sidebar-theme button {
-  background: none;
-  border: 0;
-  color: inherit;
-  display: grid;
-  place-items: center;
-  padding: 2px;
-}
-.theme-form .sidebar-theme button svg {
-  margin: 0;
-  width: 14px;
-  height: 14px;
-}
-.theme-orb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #d9bcf6 5%, #8d79c1 50%, #f2d5a5);
-  flex-shrink: 0;
-}
-.theme-chips {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-.theme-chips button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  color: var(--text);
-  font-size: 10px;
-  padding: 4px 7px;
-  opacity: 0.8;
-}
-.theme-chips button:hover {
-  border-color: var(--accent);
-  opacity: 1;
-}
-.theme-feedback {
-  min-height: 12px;
-  margin: 8px 2px 0;
-  font-size: 10px;
-  color: var(--accent-soft);
-}
-.theme-feedback.error {
-  color: #f3a5a5;
-}
+/* ── Clear board button ─────────────────────────────────────── */
 .cb-clear-btn {
-  width: 100%;
-  margin-top: 12px;
-  padding: 8px;
+  padding: 6px 10px;
   background: none;
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--muted);
   font-size: 11px;
-  text-align: center;
+  white-space: nowrap;
 }
 .cb-clear-btn:hover {
   border-color: #e07070;
@@ -1227,6 +1168,16 @@ svg {
   gap: 14px;
   color: #b4afb9;
   font-size: 10px;
+}
+body.mode-light .taskbar {
+  background: #e6e0d3;
+  border-top-color: #c7bfae;
+}
+body.mode-light .taskbar-divider {
+  background: #b7ae9c;
+}
+body.mode-light :is(.taskbar-label, .taskbar-end) {
+  color: #4c473e;
 }
 .taskbar-online {
   width: 7px;
@@ -1602,10 +1553,6 @@ svg {
   }
   .feedback {
     text-align: left;
-  }
-  .cb-theme-bar {
-    bottom: 52px;
-    right: 10px;
   }
   .pin-card {
     max-width: calc(100vw - 40px) !important;

@@ -38,6 +38,13 @@ const KEY_NAMES = {
   openai: "OPENAI_API_KEY",
   openrouter: "OPENROUTER_API_KEY",
 };
+const AI_PROVIDER_LABELS = {
+  gemini: "Google Gemini",
+  openai: "OpenAI",
+  openrouter: "OpenRouter",
+  ollama: "Ollama",
+  strata: "Strata",
+};
 const SECRET_NAMES = new Set([
   "GEMINI_API_KEY",
   "OPENAI_API_KEY",
@@ -188,7 +195,7 @@ function parseClientConfig(req) {
     if (
       !image ||
       typeof image !== "object" ||
-      !["off", "pollinations", "cloudflare"].includes(image.provider)
+      !["off", "pollinations", "cloudflare", "ai"].includes(image.provider)
     )
       throw badRequest("Unknown image provider.");
     out.IMAGE_PROVIDER = image.provider === "off" ? "" : image.provider;
@@ -1088,12 +1095,17 @@ async function requestOpenAI(system, user, schema) {
   );
 }
 
-// Image generation is separate from the text AI: Pollinations needs no key, Cloudflare Workers AI needs an account ID and API token.
-const IMAGE_PROVIDER_NAMES = ["pollinations", "cloudflare"];
+// Image generation is separate from the text AI: Pollinations needs no key, Cloudflare Workers AI needs an account ID and API token,
+// and "ai" reuses the provider that is already turned on under AI settings.
+const IMAGE_PROVIDER_NAMES = ["pollinations", "cloudflare", "ai"];
 const CLOUDFLARE_IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
+const GEMINI_IMAGE_MODEL = "gemini-2.5-flash-image";
+const OPENAI_IMAGE_MODEL = "gpt-image-1";
+const OPENROUTER_IMAGE_MODEL = "google/gemini-2.5-flash-image";
 
 function imageProvider() {
   const chosen = cfg("IMAGE_PROVIDER");
+  if (chosen === "ai") return "ai";
   if (
     chosen === "cloudflare" &&
     cfg("CLOUDFLARE_ACCOUNT_ID") &&
@@ -1109,17 +1121,139 @@ function imageError(message, status = 502) {
   return error;
 }
 
+// Images through the provider that is already turned on for text under AI settings.
+function aiImageTarget() {
+  const provider = activeProvider();
+  if (!provider || ["ollama", "strata"].includes(provider))
+    throw imageError(
+      provider
+        ? "Local AI cannot draw pictures yet. Pick Pollinations or Cloudflare Workers AI for images."
+        : "Choose an AI provider under AI settings first, then pick \"Use my AI\" for images.",
+      503,
+    );
+  const keyName = KEY_NAMES[provider];
+  if (keyName && !cfg(keyName))
+    throw imageError(
+      'The API key for your AI provider is missing. Open "AI settings" and add it.',
+      503,
+    );
+  return provider;
+}
+
+function imageFromBase64(base64, declaredMime) {
+  const bytes = Buffer.from(base64, "base64");
+  const mime =
+    declaredMime && /^image\/(png|jpeg|webp)$/.test(declaredMime)
+      ? declaredMime
+      : bytes[0] === 0x89
+        ? "image/png"
+        : "image/jpeg";
+  return { bytes, mime };
+}
+
+async function generateImageWithAi(prompt) {
+  const provider = aiImageTarget();
+  let response;
+  if (provider === "gemini") {
+    response = await fetchJson(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg("GEMINI_IMAGE_MODEL") || GEMINI_IMAGE_MODEL)}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": cfg("GEMINI_API_KEY"),
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { responseModalities: ["TEXT", "IMAGE"] },
+        }),
+      },
+      120000,
+    );
+    const parts = response.candidates?.[0]?.content?.parts || [];
+    const inline = parts.find((part) => part.inlineData?.data)?.inlineData;
+    if (!inline)
+      throw imageError(
+        `${cfg("GEMINI_IMAGE_MODEL") || GEMINI_IMAGE_MODEL} did not return an image. Open AI settings and pick an image model such as gemini-2.5-flash-image.`,
+      );
+    return imageFromBase64(inline.data, inline.mimeType);
+  }
+  if (provider === "openai") {
+    const model = cfg("OPENAI_IMAGE_MODEL") || OPENAI_IMAGE_MODEL;
+    const data = await fetchJson(
+      "https://api.openai.com/v1/images/generations",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cfg("OPENAI_API_KEY")}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ model, prompt, n: 1, size: "1024x1024" }),
+      },
+      120000,
+    );
+    const item = data.data?.[0];
+    if (item?.b64_json) return imageFromBase64(item.b64_json);
+    if (item?.url) {
+      const image = await fetch(item.url, { signal: AbortSignal.timeout(60000) });
+      if (!image.ok) throw new Error("could not download the image");
+      return imageFromBase64(
+        Buffer.from(await image.arrayBuffer()).toString("base64"),
+        (image.headers.get("content-type") || "").split(";")[0],
+      );
+    }
+    throw imageError(`OpenAI did not return an image. Model: ${model}.`);
+  }
+  const model = cfg("OPENROUTER_IMAGE_MODEL") || OPENROUTER_IMAGE_MODEL;
+  const data = await fetchJson(
+    "https://openrouter.ai/api/v1/chat/completions",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cfg("OPENROUTER_API_KEY")}`,
+        "Content-Type": "application/json",
+        "X-Title": "Daydream",
+      },
+      body: JSON.stringify({
+        model,
+        modalities: ["image", "text"],
+        messages: [{ role: "user", content: prompt }],
+      }),
+    },
+    120000,
+  );
+  const url = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;
+  if (typeof url !== "string")
+    throw imageError(
+      `OpenRouter did not return an image. Pick an image model such as ${OPENROUTER_IMAGE_MODEL} in AI settings.`,
+    );
+  if (!url.startsWith("data:image/")) {
+    const image = await fetch(url, { signal: AbortSignal.timeout(60000) });
+    if (!image.ok) throw new Error("could not download the image");
+    return imageFromBase64(
+      Buffer.from(await image.arrayBuffer()).toString("base64"),
+      (image.headers.get("content-type") || "").split(";")[0],
+    );
+  }
+  const [head, base64] = url.split(",");
+  return imageFromBase64(base64, head.slice(5).split(";")[0]);
+}
+
 async function generateImage(prompt) {
   const provider = imageProvider();
   if (!provider)
     throw imageError(
-      'Image generation is off. Open "AI settings" in the left sidebar and pick Pollinations or Cloudflare Workers AI.',
+      'Image generation is off. Open "AI settings" and pick "Use my AI", Pollinations or Cloudflare Workers AI.',
       503,
     );
   let mime = "image/jpeg";
   let bytes;
   try {
-    if (provider === "pollinations") {
+    if (provider === "ai") {
+      const made = await generateImageWithAi(prompt);
+      mime = made.mime;
+      bytes = made.bytes;
+    } else if (provider === "pollinations") {
       const seed = Math.floor(Math.random() * 1e9);
       const response = await fetch(
         `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&nologo=true&model=flux&seed=${seed}`,
@@ -1167,7 +1301,12 @@ async function generateImage(prompt) {
     }
   } catch (error) {
     if (error.status) throw error;
-    const name = provider === "cloudflare" ? "Cloudflare" : "Pollinations";
+    const name =
+      provider === "cloudflare"
+        ? "Cloudflare"
+        : provider === "ai"
+          ? (AI_PROVIDER_LABELS[activeProvider()] || "Your AI")
+          : "Pollinations";
     const messages = {
       401: "Cloudflare rejected the API token. Check it in AI settings.",
       403: "Cloudflare rejected the API token. Check it and its Workers AI permission in AI settings.",
@@ -1195,6 +1334,10 @@ async function generateImage(prompt) {
 
 // Proves the image settings in the request header work. Nothing is stored on the server.
 async function testImageSetup() {
+  if (cfg("IMAGE_PROVIDER") === "ai") {
+    aiImageTarget();
+    return;
+  }
   if (cfg("IMAGE_PROVIDER") === "cloudflare") {
     if (!cfg("CLOUDFLARE_ACCOUNT_ID"))
       throw imageError("Please enter your Cloudflare account ID.", 400);

@@ -111,6 +111,14 @@
 
         <div class="cb-topbar-end">
           <span class="today-label" id="top-date"></span>
+          <button
+            type="button"
+            id="clear-button"
+            class="cb-clear-btn"
+            title="Clear this board"
+          >
+            Clear board ✕
+          </button>
           <button class="ai-settings" id="ai-settings" type="button">
             <span class="status-dot"></span>
             <span id="ai-settings-label">AI settings</span>
@@ -134,40 +142,12 @@
               id="command-input"
               type="text"
               autocomplete="off"
-              placeholder="Describe a widget to pin to the board…"
+              placeholder="Describe a widget, or an image like a lighthouse at sunset…"
               required
               maxlength="2000"
             />
             <span class="prompt-hint">PIN IT <span>↵</span></span>
             <button type="submit" class="submit-button" aria-label="Create">
-              <svg><use href="#i-arrow" /></svg>
-            </button>
-          </form>
-          <form
-            id="image-command-form"
-            class="cb-prompt image-prompt"
-            autocomplete="off"
-          >
-            <span class="prompt-icon"
-              ><svg><use href="#i-image" /></svg
-            ></span>
-            <label class="sr-only" for="image-command-input"
-              >Pin an image to the board</label
-            >
-            <input
-              id="image-command-input"
-              type="text"
-              autocomplete="off"
-              placeholder="Or pin only an image: a lighthouse at sunset…"
-              required
-              maxlength="500"
-            />
-            <span class="prompt-hint">IMAGE <span>↵</span></span>
-            <button
-              type="submit"
-              class="submit-button"
-              aria-label="Generate image"
-            >
               <svg><use href="#i-arrow" /></svg>
             </button>
           </form>
@@ -238,50 +218,6 @@
       <div id="app-list" class="app-list"></div>
     </aside>
 
-    <!-- Theme bar (collapsed into a small button) -->
-    <div class="cb-theme-bar" id="cb-theme-bar">
-      <button
-        type="button"
-        class="cb-theme-toggle"
-        id="cb-theme-toggle"
-        aria-label="Change theme"
-        title="Change theme"
-      >
-        🎨
-      </button>
-      <div class="cb-theme-panel" id="cb-theme-panel" hidden>
-        <form id="theme-form" class="theme-form" autocomplete="off">
-          <label class="sidebar-theme">
-            <span class="theme-orb"></span>
-            <input
-              id="theme-input"
-              type="text"
-              aria-label="Change the look"
-              placeholder="any look: pink, ocean, regret…"
-            />
-            <button type="submit" aria-label="Change look">
-              <svg><use href="#i-chevron" /></svg>
-            </button>
-          </label>
-          <div class="theme-chips">
-            <button type="button" data-theme-choice="original">Original</button>
-            <button type="button" data-theme-choice="blue">Blue</button>
-            <button type="button" data-theme-choice="matrix">Matrix</button>
-            <button type="button" data-theme-choice="cyberpunk">
-              Cyberpunk
-            </button>
-            <button type="button" data-theme-choice="ubuntu">Ubuntu</button>
-            <button type="button" data-theme-choice="windows xp">XP</button>
-            <button type="button" data-theme-choice="windows 98">98</button>
-          </div>
-          <p id="theme-feedback" class="theme-feedback" role="status"></p>
-        </form>
-        <button type="button" id="clear-button" class="cb-clear-btn">
-          Clear board ✕
-        </button>
-      </div>
-    </div>
-
     <!-- Setup modal -->
     <div
       id="setup"
@@ -337,6 +273,19 @@
         </div>
         <p class="setup-help" data-pane="general">
           Used for the whole website. The AI also writes in this language.
+        </p>
+        <div class="language-row" data-pane="general">
+          <label for="appearance-select">Appearance</label>
+          <select id="appearance-select" data-no-i18n>
+            <option value="auto">Follow my system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <p class="setup-help" data-pane="general">
+          "Follow my system" uses the light or dark setting of your device and
+          switches with it. Board looks like XP, 98 or Matrix keep their own
+          colours.
         </p>
         <h2 id="setup-title" data-pane="ai">
           Choose your AI<span class="heading-dot">.</span>
@@ -520,6 +469,15 @@
               class="image-option"
               role="radio"
               aria-checked="false"
+              data-image-provider="ai"
+            >
+              <strong>Use my AI</strong><span>Same provider as AI settings</span>
+            </button>
+            <button
+              type="button"
+              class="image-option"
+              role="radio"
+              aria-checked="false"
               data-image-provider="pollinations"
             >
               <strong>Pollinations.ai</strong><span>Free · no key</span>
@@ -577,6 +535,7 @@
             Your image descriptions are sent to Pollinations.ai. Nothing else
             is.
           </p>
+          <p class="setup-help" id="image-ai-note" hidden></p>
           <div class="setup-actions">
             <button
               type="submit"

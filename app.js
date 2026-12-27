@@ -4,8 +4,6 @@ const board = $("#cb-board");
 const feedback = $("#feedback");
 const form = $("#command-form");
 const input = $("#command-input");
-const artForm = $("#image-command-form");
-const artInput = $("#image-command-input");
 const storageKey = "daydream-desktop-v1";
 
 // ── AI config lives only in localStorage ────────────────────────
@@ -75,6 +73,7 @@ window.fetch = async (input, init = {}) => {
 // ── State ────────────────────────────────────────────────────────
 let state = {
   theme: "default",
+  appearance: "auto",
   custom: null,
   windows: [],
   taskbarWeather: "",
@@ -121,6 +120,9 @@ try {
       (saved.theme === "custom" && state.custom)
         ? saved.theme
         : "default";
+    state.appearance = ["auto", "light", "dark"].includes(saved.appearance)
+      ? saved.appearance
+      : "auto";
     state.taskbarWeather =
       typeof saved.taskbarWeather === "string" ? saved.taskbarWeather : "";
     state.sidebarCity =
@@ -328,6 +330,25 @@ function themeVariables(theme) {
   return vars;
 }
 
+// Light and dark: "auto" follows the device setting, "light"/"dark" override it.
+const lightQuery = window.matchMedia("(prefers-color-scheme: light)");
+function resolvedAppearance() {
+  if (state.appearance === "light" || state.appearance === "dark")
+    return state.appearance;
+  return lightQuery.matches ? "light" : "dark";
+}
+function applyAppearance() {
+  // Preset looks (xp, 98, matrix, …) and AI-made themes carry their own colours.
+  const own = !["default"].includes(state.theme);
+  const light = !own && resolvedAppearance() === "light";
+  document.body.classList.toggle("mode-light", light);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = light ? "#f4f1ea" : "#11131b";
+}
+lightQuery.addEventListener("change", () => {
+  if (state.appearance === "auto") applyAppearance();
+});
+
 function setTheme(theme, custom = state.custom) {
   state.theme = theme === "custom" && !custom ? "default" : theme;
   if (theme === "custom" && custom) state.custom = custom;
@@ -341,6 +362,7 @@ function setTheme(theme, custom = state.custom) {
     Object.entries(themeVariables(state.custom)).forEach(([name, value]) =>
       style.setProperty(name, value),
     );
+  applyAppearance();
   const palette = paletteCss();
   document
     .querySelectorAll(".float-frame")
@@ -1452,15 +1474,14 @@ async function generateFromAi(prompt) {
   }
 }
 
-async function submit(prompt, run = runCommand, field = input) {
+async function submit(prompt, run = runCommand) {
   if (busy || !prompt.trim()) return;
   busy = true;
   form.querySelector("button").disabled = true;
-  artForm.querySelector("button").disabled = true;
   setFeedback(run === makeImage ? "Generating image…" : "Building widget…");
   try {
     const message = await run(prompt.trim());
-    field.value = "";
+    input.value = "";
     setFeedback(message);
   } catch (error) {
     setFeedback(
@@ -1472,7 +1493,6 @@ async function submit(prompt, run = runCommand, field = input) {
   } finally {
     busy = false;
     form.querySelector("button").disabled = false;
-    artForm.querySelector("button").disabled = false;
   }
 }
 
@@ -1480,20 +1500,11 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   submit(input.value);
 });
-artForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  submit(artInput.value, makeImage, artInput);
-});
 document.querySelectorAll("[data-command]").forEach((button) =>
   button.addEventListener("click", () => {
     const prompt = button.dataset.command;
-    if (button.dataset.image !== undefined) {
-      artInput.value = prompt;
-      submit(prompt, makeImage, artInput);
-      return;
-    }
     input.value = prompt;
-    submit(prompt);
+    submit(prompt, button.dataset.image !== undefined ? makeImage : runCommand);
   }),
 );
 
@@ -1516,17 +1527,6 @@ $("#clear-button").addEventListener("click", () => {
   save();
   render();
   setFeedback("Board cleared.");
-  $("#cb-theme-panel").hidden = true;
-});
-
-// ── Theme toggle button ──────────────────────────────────────────
-$("#cb-theme-toggle").addEventListener("click", () => {
-  const panel = $("#cb-theme-panel");
-  panel.hidden = !panel.hidden;
-});
-document.addEventListener("click", (event) => {
-  const bar = $("#cb-theme-bar");
-  if (bar && !bar.contains(event.target)) $("#cb-theme-panel").hidden = true;
 });
 
 // ── Spaces ───────────────────────────────────────────────────────
@@ -1646,43 +1646,6 @@ $("#new-space").addEventListener("click", () => {
   }
 });
 renderSpaces();
-
-// ── Theme form ───────────────────────────────────────────────────
-const themeForm = $("#theme-form");
-const themeInput = $("#theme-input");
-const themeFeedback = $("#theme-feedback");
-let themeBusy = false;
-function changeLook(text) {
-  if (themeBusy) return;
-  themeBusy = true;
-  themeForm.classList.add("busy");
-  themeFeedback.classList.remove("error");
-  themeFeedback.textContent = "Designing theme…";
-  applyThemeRequest(text)
-    .then((message) => {
-      themeFeedback.textContent = message;
-      themeInput.value = "";
-    })
-    .catch((error) => {
-      themeFeedback.textContent = error.message;
-      themeFeedback.classList.add("error");
-    })
-    .finally(() => {
-      themeBusy = false;
-      themeForm.classList.remove("busy");
-    });
-}
-themeForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (themeInput.value.trim()) changeLook(themeInput.value);
-});
-document
-  .querySelectorAll("[data-theme-choice]")
-  .forEach((button) =>
-    button.addEventListener("click", () =>
-      changeLook(button.dataset.themeChoice),
-    ),
-  );
 
 // ── Toasts ───────────────────────────────────────────────────────
 function showToast(text, isError) {
@@ -1959,8 +1922,10 @@ function chooseProvider(provider) {
 }
 
 // Strata picks its own port, so the URL and key fields need a fresh probe.
+// The key field is shared with Gemini/OpenAI/OpenRouter, so only probe while Strata is selected.
 let strataProbe = 0;
 async function recheckStrata() {
+  if (setupProvider !== "strata") return;
   const entry = {
     ...aiConfig.strata,
     host: $("#setup-strata-host").value.trim(),
@@ -1978,12 +1943,12 @@ async function recheckStrata() {
         }),
       },
     });
-    if (token !== strataProbe) return;
+    if (token !== strataProbe || setupProvider !== "strata") return;
     serverStatus = status;
     aiStatus = buildAiStatus();
     chooseProvider("strata");
   } catch (error) {
-    if (token !== strataProbe) return;
+    if (token !== strataProbe || setupProvider !== "strata") return;
     setupStatus.classList.add("error");
     setupStatus.textContent = error.message;
   }
@@ -1991,6 +1956,7 @@ async function recheckStrata() {
 for (const id of ["#setup-strata-host", "#setup-key"]) {
   let timer = 0;
   $(id).addEventListener("input", () => {
+    if (setupProvider !== "strata") return;
     clearTimeout(timer);
     timer = setTimeout(recheckStrata, 600);
   });
@@ -2042,6 +2008,17 @@ $("#language-select").addEventListener("change", (event) => {
   i18n.set(event.target.value);
   updateClocks();
   renderSpaces();
+});
+
+// Appearance switch (General settings tab)
+const appearanceSelect = $("#appearance-select");
+appearanceSelect.value = state.appearance;
+appearanceSelect.addEventListener("change", (event) => {
+  state.appearance = ["auto", "light", "dark"].includes(event.target.value)
+    ? event.target.value
+    : "auto";
+  save();
+  applyAppearance();
 });
 
 function showAiStatus() {
@@ -2318,6 +2295,14 @@ function chooseImage(choice) {
   });
   $("#image-cf-row").hidden = choice !== "cloudflare";
   $("#image-privacy").hidden = choice !== "pollinations";
+  const note = $("#image-ai-note");
+  note.hidden = choice !== "ai";
+  if (choice === "ai") {
+    const name = providerInfo[aiStatus?.provider]?.label || "";
+    note.textContent = aiStatus?.configured
+      ? `Images come from ${name} (${aiStatus.model?.[aiStatus.provider] || "the model you picked"}), the AI you set up under AI settings.`
+      : "No AI is set up yet. Pick one under AI settings first.";
+  }
   $("#image-submit").disabled = false;
   const saved = aiStatus?.image;
   $("#image-account").value = saved?.accountId || "";

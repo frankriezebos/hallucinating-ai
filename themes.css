@@ -13,14 +13,6 @@
 .theme-custom .cb-prompt:focus-within {
   border-color: var(--accent);
 }
-.theme-custom .cb-theme-panel {
-  background: var(--panel);
-  border-color: var(--line);
-}
-.theme-custom .cb-theme-toggle {
-  background: var(--panel);
-  border-color: var(--line);
-}
 .theme-custom .taskbar {
   background: var(--taskbar-bg, var(--panel-2));
   border-color: var(--line);
@@ -50,12 +42,10 @@
   background: var(--accent);
   color: var(--on-accent);
 }
-.theme-custom .suggestions button,
-.theme-custom .theme-chips button {
+.theme-custom .suggestions button {
   border-color: var(--line);
 }
-.theme-custom .suggestions button:hover,
-.theme-custom .theme-chips button:hover {
+.theme-custom .suggestions button:hover {
   border-color: var(--accent);
 }
 .theme-custom .ai-settings {
@@ -180,82 +170,6 @@
   color-scheme: light;
 }
 
-/* Sidebar look changer */
-.theme-form {
-  margin-top: 16px;
-}
-.theme-form .sidebar-theme {
-  margin-top: 0;
-  padding: 8px 8px 8px 9px;
-  cursor: text;
-}
-.theme-form input {
-  flex: 1;
-  min-width: 0;
-  background: none;
-  border: 0;
-  outline: 0;
-  color: var(--text);
-  font-size: 11px;
-}
-.theme-form input::placeholder {
-  color: #85838f;
-}
-.theme-form .sidebar-theme:focus-within {
-  border-color: var(--accent);
-}
-.theme-form .sidebar-theme button {
-  background: none;
-  border: 0;
-  color: inherit;
-  display: grid;
-  place-items: center;
-  padding: 2px;
-}
-.theme-form .sidebar-theme button svg {
-  margin: 0;
-}
-.theme-chips {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.theme-chips button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  color: var(--text);
-  font-size: 10px;
-  padding: 5px 8px;
-  opacity: 0.8;
-}
-.theme-chips button:hover {
-  border-color: var(--accent);
-  opacity: 1;
-}
-.theme-feedback {
-  min-height: 12px;
-  margin: 8px 2px 0;
-  font-size: 10px;
-  color: var(--accent-soft);
-}
-.theme-feedback.error {
-  color: #f3a5a5;
-}
-.theme-xp .theme-form input,
-.theme-xp .theme-feedback {
-  color: #111 !important;
-}
-.theme-xp .theme-chips button {
-  background: linear-gradient(#fff, #ece9d8);
-  border-color: #003c74;
-  border-radius: 3px;
-  color: #111;
-}
-.theme-xp .theme-feedback.error {
-  color: #b00020 !important;
-}
 /* Custom (AI-designed) theme: everything comes from the CSS variables set on <body> by themeVariables() in app.js */
 .theme-custom {
   color-scheme: light dark;
@@ -524,9 +438,6 @@
 }
 .theme-custom .float-button:hover {
   background: rgba(127, 127, 127, 0.3);
-}
-.theme-custom .theme-form input {
-  color: var(--text);
 }
 .theme-custom .progress-bar {
   background: var(--panel-2);
