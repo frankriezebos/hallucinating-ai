@@ -26,18 +26,31 @@ Open http://localhost:3000. The server listens only on your computer. Set `PORT`
 
 Windows and theme preferences are saved in browser local storage. Everything you create from the main prompt (news, weather, clocks, text answers and apps) opens in its own floating window; closing one keeps it as a tile under "A space to make your own" and in the taskbar, and the × on a tile deletes it. The right sidebar has a weather widget with a city box (the city is remembered). Weather and headlines are snapshots from when they were created; taskbar weather refreshes when the page loads. Clear desktop removes windows and taskbar weather.
 
-For other requests, Daydream asks an AI model. On the first visit a setup screen lets you choose **Google Gemini** (free or paid key from [AI Studio](https://aistudio.google.com/apikey)), **OpenAI** (paid API usage) or a local **[Ollama](https://ollama.com)** model (free and private). Keys are tested, then saved in your browser's local storage (never in a file on the server) and sent along with each request; the server forwards them to the AI service and stores nothing. **AI settings** in the left sidebar lets you switch provider, change the model or **forget your keys**.
+For other requests, Daydream asks an AI model. On the first visit a setup screen lets you choose **Google Gemini** (free or paid key from [AI Studio](https://aistudio.google.com/apikey)), **OpenAI** (paid API usage), **OpenRouter** (one key, many models) or a local **[Ollama](https://ollama.com)** or **[Strata](https://strataai.io)** model (free and private). Keys are tested, then saved in your browser's local storage (never in a file on the server) and sent along with each request; the server forwards them to the AI service and stores nothing. **AI settings** in the left sidebar lets you switch provider, change the model or **forget your keys**.
 
 **Hosting:** use HTTPS, set `HOST=0.0.0.0` to listen publicly, and set `DISABLE_SERVER_KEYS=1` so visitors can never use keys from the server's environment. Anything that could run script on the page (XSS) could read stored keys, so keep the site free of third-party scripts.
 
 For local use you can still provide a fallback in `.env` (restart the server afterwards):
 
 ```
-AI_PROVIDER=gemini        # gemini, openai or ollama
+AI_PROVIDER=gemini        # gemini, openai, openrouter, ollama or strata
 GEMINI_API_KEY=your-key
 OPENAI_API_KEY=your-key
 OLLAMA_MODEL=qwen3.5:9b-mtp-q4_K_M
 ```
+
+**Strata** ([strataai.io](https://strataai.io)) is a local engine app that runs a model on your own machine and answers on an OpenAI-compatible API. Because Strata picks a free port each time it starts, Daydream first looks at Strata's own records (`~/.strata/data/native-instances`) on the machine that runs it, so nothing needs configuring when Daydream and Strata run side by side. If Strata asks for a key, Daydream uses the key from that same record; override it in **AI settings** (Strata server URL + key) or in `.env` when Strata runs elsewhere:
+
+```
+AI_PROVIDER=strata
+STRATA_HOST=http://127.0.0.1:18500   # the URL Strata shows in its server settings
+STRATA_MODEL=qwen3.8-flash-next-iq3_s # optional, otherwise the loaded model is used
+STRATA_API_KEY=your-local-key        # optional, only when Strata asks for one
+STRATA_MAX_TOKENS=12000              # optional, cap for one answer
+STRATA_TIMEOUT_MS=600000             # optional, how long to wait for a slow model
+```
+
+Strata needs no billing and keeps everything on your computer; requests fall back to plain JSON (without `response_format`) when a build or model does not support JSON mode, and answers that arrive wrapped in a code fence are unwrapped before use.
 
 Other options: `IMAGE_PROVIDER` (`pollinations` or `cloudflare`, set in AI settings under "Image generation"; with Cloudflare Workers AI you also need `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and optionally `CLOUDFLARE_IMAGE_MODEL`, default `@cf/black-forest-labs/flux-1-schnell`; Pollinations needs no key but allows 1 image per 45 seconds), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_SEARCH=1` (Gemini only: look up real-time facts with Google Search before building or changing an app; also a checkbox in AI settings), `OPENAI_MODEL` (default `gpt-4.1-mini`) and `OLLAMA_HOST` (default `http://localhost:11434`). A real environment variable takes priority over `.env`. OpenAI API billing is separate from ChatGPT and needs credit.
 

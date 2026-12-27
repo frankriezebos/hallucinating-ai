@@ -1,0 +1,9 @@
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 300,
+      "includeFiles": "{index.html,disclaimer.html,styles.css,themes.css,app.js,builder.js,i18n.js}"
+    }
+  }
+}
